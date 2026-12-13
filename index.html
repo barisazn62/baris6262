@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Barış Azın | Personal Web Page</title>
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+        body { background-color: #f4f7f6; color: #2c3e50; line-height: 1.6; }
+        header { background: linear-gradient(135deg, #1a365d, #2b6cb0); color: white; padding: 2rem 1rem; text-align: center; }
+        header h1 { font-size: 2rem; margin-bottom: 0.4rem; }
+        header p { font-size: 1.05rem; opacity: 0.9; }
+        nav { background: #102a43; display: flex; justify-content: center; flex-wrap: wrap; gap: 1rem; padding: 0.8rem; }
+        nav a { color: white; text-decoration: none; font-weight: 600; padding: 0.5rem 1.2rem; border-radius: 6px; transition: 0.2s; }
+        nav a:hover { background: #2b6cb0; }
+        nav a.term-work-btn { background: #e53e3e; color: #fff; letter-spacing: 0.5px; }
+        nav a.term-work-btn:hover { background: #c53030; }
+        .container { max-width: 850px; margin: 2rem auto; padding: 0 1rem; }
+        .card { background: white; padding: 1.8rem; border-radius: 10px; box-shadow: 0 4px 12px rgba(0,0,0,0.06); margin-bottom: 1.5rem; }
+        .card h2 { color: #1a365d; margin-bottom: 0.8rem; border-bottom: 2px solid #e2e8f0; padding-bottom: 0.4rem; }
+        footer { text-align: center; padding: 1.5rem; color: #718096; font-size: 0.9rem; }
+        @media (max-width: 600px) {
+            header h1 { font-size: 1.5rem; }
+            nav a { width: 100%; text-align: center; }
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <h1>Barış Azın</h1>
+    <p>Geomatics Engineering Undergraduate Student | Istanbul Technical University (ITU)</p>
+</header>
+
+<nav>
+    <a href="#about">About Me</a>
+    <a href="#interests">Academic Interests</a>
+    <a href="index_tw.html" class="term-work-btn">TERM WORK</a>
+</nav>
+
+<div class="container">
+    <div class="card" id="about">
+        <h2>About Me</h2>
+        <p>Hello! I am Barış Azın, an undergraduate student in the Department of Geomatics Engineering at Istanbul Technical University (ITU). This personal web page is designed as part of the <strong>GEO101E</strong> course.</p>
+    </div>
+
+    <div class="card" id="interests">
+        <h2>Academic & Engineering Interests</h2>
+        <p>My primary areas of interest include Geographic Information Systems (GIS), Remote Sensing, Spatial Data Science, Coordinate Systems, and Geodetic Calculations.</p>
+        <p style="margin-top: 1rem;">You can access my Geomatics Engineering calculation applications by clicking the <strong><a href="index_tw.html" style="color: #e53e3e;">TERM WORK</a></strong> button in the navigation bar.</p>
+    </div>
+</div>
+
+<footer>
+    &copy; 2026 Barış Azın - ITU Geomatics Engineering (GEO101E)
+</footer>
+
+</body>
+</html>

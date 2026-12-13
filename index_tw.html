@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TERM WORK - GEO101E | Barış Azın</title>
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+        body { background-color: #f0f4f8; color: #1e293b; line-height: 1.5; padding-bottom: 3rem; }
+        header { background: linear-gradient(135deg, #0f172a, #1e40af); color: white; padding: 1.8rem 1rem; text-align: center; }
+        header h1 { font-size: 1.8rem; margin-bottom: 0.3rem; }
+        header p { font-size: 0.95rem; opacity: 0.9; }
+        .top-bar { background: #1e293b; padding: 0.7rem 1rem; text-align: center; }
+        .top-bar a { color: #93c5fd; text-decoration: none; font-weight: 600; font-size: 0.95rem; }
+        .top-bar a:hover { text-decoration: underline; }
+        .container { max-width: 960px; margin: 1.5rem auto; padding: 0 1rem; }
+        .card { background: white; border-radius: 12px; padding: 1.5rem; margin-bottom: 2rem; box-shadow: 0 4px 15px rgba(0,0,0,0.06); }
+        .card h2 { color: #1e3a8a; font-size: 1.35rem; margin-bottom: 0.4rem; border-bottom: 2px solid #e2e8f0; padding-bottom: 0.5rem; }
+        .desc { font-size: 0.9rem; color: #475569; margin-bottom: 1.2rem; }
+        .sub-section { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 8px; padding: 1.2rem; margin-bottom: 1.2rem; }
+        .sub-section h3 { font-size: 1.1rem; color: #0f172a; margin-bottom: 0.8rem; }
+        .grid-inputs { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 0.9rem; margin-bottom: 1rem; }
+        .input-group { display: flex; flex-direction: column; }
+        .input-group label { font-size: 0.85rem; font-weight: 600; color: #334155; margin-bottom: 0.3rem; }
+        .input-group input, .input-group select { padding: 0.6rem; border: 1px solid #cbd5e1; border-radius: 6px; font-size: 0.95rem; width: 100%; }
+        .input-group input:focus, .input-group select:focus { outline: none; border-color: #2563eb; box-shadow: 0 0 0 2px rgba(37,99,235,0.15); }
+        button { background: #2563eb; color: white; border: none; padding: 0.7rem 1.4rem; font-size: 0.95rem; font-weight: 600; border-radius: 6px; cursor: pointer; transition: 0.2s; }
+        button:hover { background: #1d4ed8; }
+        .result-box { margin-top: 1rem; padding: 0.9rem; background: #eff6ff; border-left: 4px solid #2563eb; border-radius: 6px; font-size: 0.95rem; display: none; }
+        .table-wrapper { overflow-x: auto; margin-top: 1rem; }
+        table { width: 100%; border-collapse: collapse; min-width: 600px; font-size: 0.9rem; }
+        th, td { border: 1px solid #cbd5e1; padding: 0.65rem; text-align: center; }
+        th { background: #1e3a8a; color: white; font-weight: 600; }
+        tr:nth-child(even) { background: #f8fafc; }
+        @media (max-width: 600px) {
+            header h1 { font-size: 1.4rem; }
+            .card { padding: 1rem; }
+            button { width: 100%; }
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <h1>GEO101E - TERM WORK</h1>
+    <p>Barış Azın | ITU Department of Geomatics Engineering</p>
+</header>
+
+<div class="top-bar">
+    <a href="index.html">&larr; Back to Personal Web Page</a>
+</div>
+
+<div class="container">
+
+    <!-- APPLICATION 1: FUNDAMENTAL GEOMATICS CALCULATIONS -->
+    <div class="card">
+        <h2>1. Fundamental Geomatics Calculations</h2>
+        <p class="desc">Surveying convention: <strong>X</strong> represents Northing, <strong>Y</strong> represents Easting, and Azimuth (<strong>t<sub>AB</sub></strong>) is measured clockwise from North.</p>
+
+        <!-- 1st Fundamental Problem -->
+        <div class="sub-section">
+            <h3>1st Fundamental Calculation (Find Coordinates of Point B)</h3>
+            <div class="grid-inputs">
+                <div class="input-group">
+                    <label for="xa1">X<sub>A</sub> (m)</label>
+                    <input type="number" step="any" id="xa1" placeholder="e.g. 1000.00">
+                </div>
+                <div class="input-group">
+                    <label for="ya1">Y<sub>A</sub> (m)</label>
+                    <input type="number" step="any" id="ya1" placeholder="e.g. 2000.00">
+                </div>
+                <div class="input-group">
+                    <label for="sab1">Horizontal Distance S<sub>AB</sub> (m)</label>
+                    <input type="number" step="any" id="sab1" placeholder="e.g. 150.50">
+                </div>
+                <div class="input-group">
+                    <label for="tab1">Azimuth t<sub>AB</sub></label>
+                    <input type="number" step="any" id="tab1" placeholder="e.g. 45.00">
+                </div>
+                <div class="input-group">
+                    <label for="unit1">Azimuth Unit</label>
+                    <select id="unit1">
+                        <option value="grad">Grad (400g)</option>
+                        <option value="deg">Degree (360°)</option>
+                    </select>
+                </div>
+            </div>
+            <button onclick="calcFirstFundamental()">Calculate Point B (X<sub>B</sub>, Y<sub>B</sub>)</button>
+            <div class="result-box" id="res1"></div>
+        </div>
+
+        <!-- 2nd Fundamental Problem -->
+        <div class="sub-section" style="margin-bottom: 0;">
+            <h3>2nd Fundamental Calculation (Find Distance S<sub>AB</sub> &amp; Azimuth t<sub>AB</sub>)</h3>
+            <div class="grid-inputs">
+                <div class="input-group">
+                    <label for="xa2">X<sub>A</sub> (m)</label>
+                    <input type="number" step="any" id="xa2" placeholder="e.g. 1000.00">
+                </div>
+                <div class="input-group">
+                    <label for="ya2">Y<sub>A</sub> (m)</label>
+                    <input type="number" step="any" id="ya2" placeholder="e.g. 2000.00">
+                </div>
+                <div class="input-group">
+                    <label for="xb2">X<sub>B</sub> (m)</label>
+                    <input type="number" step="any" id="xb2" placeholder="e.g. 1120.40">
+                </div>
+                <div class="input-group">
+                    <label for="yb2">Y<sub>B</sub> (m)</label>
+                    <input type="number" step="any" id="yb2" placeholder="e.g. 2090.30">
+                </div>
+            </div>
+            <button onclick="calcSecondFundamental()">Calculate S<sub>AB</sub> and t<sub>AB</sub></button>
+            <div class="result-box" id="res2"></div>
+        </div>
+    </div>
+
+    <!-- APPLICATION 2: 4 ANGLES TRIGONOMETRY & GRAD CONVERSION -->
+    <div class="card">
+        <h2>2. Angle Conversion (Degrees to Grad) &amp; Trigonometric Values</h2>
+        <p class="desc">Enter <strong>4 angles in degrees</strong> below. The tool calculates Sine, Cosine, and Tangent in degrees, converts each angle to <strong>Grad</strong>, and computes the trigonometric values in Grad.</p>
+
+        <div class="grid-inputs">
+            <div class="input-group">
+                <label for="ang1">Angle 1 (Degrees °)</label>
+                <input type="number" step="any" id="ang1" placeholder="e.g. 30">
+            </div>
+            <div class="input-group">
+                <label for="ang2">Angle 2 (Degrees °)</label>
+                <input type="number" step="any" id="ang2" placeholder="e.g. 45">
+            </div>
+            <div class="input-group">
+                <label for="ang3">Angle 3 (Degrees °)</label>
+                <input type="number" step="any" id="ang3" placeholder="e.g. 60">
+            </div>
+            <div class="input-group">
+                <label for="ang4">Angle 4 (Degrees °)</label>
+                <input type="number" step="any" id="ang4" placeholder="e.g. 90">
+            </div>
+        </div>
+
+        <button onclick="calcTrigAngles()">Convert &amp; Calculate All 4 Angles</button>
+
+        <div class="table-wrapper" id="trigTableContainer" style="display: none;">
+            <table>
+                <thead>
+                    <tr>
+                        <th>#</th>
+                        <th>Angle (Deg °)</th>
+                        <th>sin(Deg)</th>
+                        <th>cos(Deg)</th>
+                        <th>tan(Deg)</th>
+                        <th>Angle (Grad <sup>g</sup>)</th>
+                        <th>sin(Grad)</th>
+                        <th>cos(Grad)</th>
+                        <th>tan(Grad)</th>
+                    </tr>
+                </thead>
+                <tbody id="trigTableBody"></tbody>
+            </table>
+        </div>
+    </div>
+
+</div>
+
+<script>
+    // 1st Fundamental Calculation
+    function calcFirstFundamental() {
+        const xa = parseFloat(document.getElementById('xa1').value);
+        const ya = parseFloat(document.getElementById('ya1').value);
+        const sab = parseFloat(document.getElementById('sab1').value);
+        const tab = parseFloat(document.getElementById('tab1').value);
+        const unit = document.getElementById('unit1').value;
+        const resBox = document.getElementById('res1');
+
+        if (isNaN(xa) || isNaN(ya) || isNaN(sab) || isNaN(tab)) {
+            alert("Please enter valid numeric values for all fields.");
+            return;
+        }
+        if (sab < 0) {
+            alert("Horizontal distance S_AB cannot be negative.");
+            return;
+        }
+
+        const rad = (unit === 'grad') ? (tab * Math.PI / 200) : (tab * Math.PI / 180);
+        const xb = xa + sab * Math.cos(rad);
+        const yb = ya + sab * Math.sin(rad);
+
+        resBox.style.display = "block";
+        resBox.innerHTML = `
+            <strong>Results:</strong><br>
+            X<sub>B</sub> = <strong>${xb.toFixed(4)} m</strong><br>
+            Y<sub>B</sub> = <strong>${yb.toFixed(4)} m</strong>
+        `;
+    }
+
+    // 2nd Fundamental Calculation
+    function calcSecondFundamental() {
+        const xa = parseFloat(document.getElementById('xa2').value);
+        const ya = parseFloat(document.getElementById('ya2').value);
+        const xb = parseFloat(document.getElementById('xb2').value);
+        const yb = parseFloat(document.getElementById('yb2').value);
+        const resBox = document.getElementById('res2');
+
+        if (isNaN(xa) || isNaN(ya) || isNaN(xb) || isNaN(yb)) {
+            alert("Please enter valid numeric values for all coordinates.");
+            return;
+        }
+
+        const dx = xb - xa;
+        const dy = yb - ya;
+        const sab = Math.sqrt(dx * dx + dy * dy);
+
+        let rad = Math.atan2(dy, dx);
+        if (rad < 0) rad += 2 * Math.PI;
+
+        const tGrad = rad * (200 / Math.PI);
+        const tDeg = rad * (180 / Math.PI);
+
+        resBox.style.display = "block";
+        resBox.innerHTML = `
+            <strong>Results:</strong><br>
+            Horizontal Distance (S<sub>AB</sub>) = <strong>${sab.toFixed(4)} m</strong><br>
+            Azimuth (t<sub>AB</sub>) in Grad = <strong>${tGrad.toFixed(4)}<sup>g</sup></strong><br>
+            Azimuth (t<sub>AB</sub>) in Degrees = <strong>${tDeg.toFixed(4)}°</strong>
+        `;
+    }
+
+    // 4 Angles Trigonometry (Degrees & Grad)
+    function calcTrigAngles() {
+        const ids = ['ang1', 'ang2', 'ang3', 'ang4'];
+        const angles = ids.map(id => parseFloat(document.getElementById(id).value));
+
+        if (angles.some(val => isNaN(val))) {
+            alert("Please enter all 4 angles in degrees.");
+            return;
+        }
+
+        const tbody = document.getElementById('trigTableBody');
+        tbody.innerHTML = "";
+
+        angles.forEach((deg, idx) => {
+            const radFromDeg = deg * (Math.PI / 180);
+            const sinDeg = Math.sin(radFromDeg);
+            const cosDeg = Math.cos(radFromDeg);
+            const tanDeg = Math.abs(cosDeg) < 1e-12 ? "Undefined" : Math.tan(radFromDeg).toFixed(6);
+
+            const grad = deg * (400 / 360);
+            const radFromGrad = grad * (Math.PI / 200);
+            const sinGrad = Math.sin(radFromGrad);
+            const cosGrad = Math.cos(radFromGrad);
+            const tanGrad = Math.abs(cosGrad) < 1e-12 ? "Undefined" : Math.tan(radFromGrad).toFixed(6);
+
+            const row = `
+                <tr>
+                    <td><strong>${idx + 1}</strong></td>
+                    <td>${deg.toFixed(4)}°</td>
+                    <td>${sinDeg.toFixed(6)}</td>
+                    <td>${cosDeg.toFixed(6)}</td>
+                    <td>${tanDeg}</td>
+                    <td><strong>${grad.toFixed(4)}<sup>g</sup></strong></td>
+                    <td>${sinGrad.toFixed(6)}</td>
+                    <td>${cosGrad.toFixed(6)}</td>
+                    <td>${tanGrad}</td>
+                </tr>
+            `;
+            tbody.innerHTML += row;
+        });
+
+        document.getElementById('trigTableContainer').style.display = "block";
+    }
+</script>
+
+</body>
+</html>
